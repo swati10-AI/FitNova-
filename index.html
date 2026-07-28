@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitNova AI — India's AI-Powered Smart Gym</title>
+<meta name="description" content="Train Smarter. Transform Faster. FitNova AI is India's AI-powered smart gym — personalized workouts, smart nutrition, real-time progress tracking and a 24/7 AI fitness coach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060a13;
+    --bg-alt:#0a1120;
+    --surface:#0d1626;
+    --surface-2:#111c30;
+    --line:#1c2b42;
+    --line-soft:#141f33;
+    --text:#eef2f8;
+    --text-dim:#9fb0c7;
+    --text-faint:#5f7189;
+    --cyan:#2fd7e8;
+    --blue:#3e7bff;
+    --violet:#9b6bff;
+    --magenta:#ff5fb0;
+    --lime:#c7ff4d;
+    --grad-brand: linear-gradient(115deg, var(--cyan) 0%, var(--blue) 45%, var(--violet) 100%);
+    --grad-brand-2: linear-gradient(115deg, var(--violet) 0%, var(--magenta) 100%);
+    --radius: 14px;
+    --container: 1180px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    letter-spacing:-0.01em;
+    line-height:1.08;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 10px 2px var(--cyan);
+  }
+
+  .container{
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .grad-text{
+    background:var(--grad-brand);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  /* background ambience */
+  .bg-grid{
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(63,123,255,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(63,123,255,0.055) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 10%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 10%, transparent 75%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(6,10,19,0.78);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px;
+    max-width:var(--container);
+    margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:19px;
+    letter-spacing:-0.01em;
+  }
+  .logo-mark{
+    width:34px; height:34px;
+    border-radius:9px;
+    background:var(--grad-brand);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk';
+    font-weight:700;
+    font-size:15px;
+    color:var(--bg);
+    flex-shrink:0;
+  }
+  .logo .ai{ color:var(--cyan); }
+  .nav-links{
+    display:flex; gap:34px;
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--text-dim);
+  }
+  .nav-links a{ transition:color .2s; position:relative; }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-cta{
+    display:flex; align-items:center; gap:18px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:'Inter'; font-weight:600; font-size:14.5px;
+    padding:11px 22px;
+    border-radius:999px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+    white-space:nowrap;
+  }
+  .btn:active{ transform:scale(0.97); }
+  .btn-primary{
+    background:var(--grad-brand);
+    color:#04070d;
+  }
+  .btn-primary:hover{ box-shadow:0 0 0 1px rgba(255,255,255,0.08), 0 8px 30px -6px rgba(63,123,255,0.55); transform:translateY(-1px); }
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--line);
+    color:var(--text);
+  }
+  .btn-ghost:hover{ border-color:var(--cyan); color:var(--cyan); }
+  .menu-toggle{ display:none; background:none; border:none; color:var(--text); font-size:22px; cursor:pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:76px 0 60px;
+    overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute;
+    top:-180px; right:-220px;
+    width:820px; height:820px;
+    background:radial-gradient(circle, rgba(155,107,255,0.28), rgba(63,123,255,0.14) 45%, transparent 70%);
+    filter:blur(10px);
+    pointer-events:none;
+    z-index:0;
+  }
+  .hero-grid{
+    position:relative; z-index:1;
+    display:grid;
+    grid-template-columns:1.02fr 0.95fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(38px, 4.6vw, 66px);
+    margin:18px 0 22px;
+  }
+  .hero-sub{
+    font-size:17px;
+    color:var(--text-dim);
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  .hero-sub b{ color:var(--text); font-weight:600; }
+  .hero-actions{
+    display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+    margin-bottom:38px;
+  }
+  .btn-lg{ padding:15px 28px; font-size:15.5px; }
+
+  .trust-row{
+    display:flex; gap:28px; flex-wrap:wrap;
+  }
+  .trust-item{
+    display:flex; align-items:center; gap:9px;
+    font-size:13px; color:var(--text-faint);
+    font-family:'JetBrains Mono', monospace;
+  }
+  .trust-item svg{ width:15px; height:15px; stroke:var(--lime); flex-shrink:0; }
+
+  .hero-visual{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-ring{
+    position:absolute;
+    width:104%; height:104%;
+    border-radius:28px;
+    border:1px dashed rgba(47,215,232,0.35);
+    animation:spin-slow 40s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes spin-slow{ to{ transform:rotate(360deg); } }
+  .hero-photo-wrap{
+    position:relative;
+    width:100%;
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 30px 80px -30px rgba(0,0,0,0.7);
+  }
+  .hero-photo-wrap img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .hero-photo-wrap::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(6,10,19,0) 55%, rgba(6,10,19,0.75) 100%);
+  }
+  .hero-badge{
+    position:absolute;
+    display:flex; align-items:center; gap:10px;
+    background:rgba(10,17,32,0.85);
+    backdrop-filter:blur(10px);
+    border:1px solid var(--line);
+    padding:10px 14px;
+    border-radius:12px;
+    font-size:12.5px;
+    font-weight:600;
+    z-index:2;
+    box-shadow:0 12px 30px -12px rgba(0,0,0,0.6);
+  }
+  .hero-badge .dot{
+    width:28px; height:28px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(47,215,232,0.12);
+    flex-shrink:0;
+  }
+  .hero-badge svg{ width:15px; height:15px; stroke:var(--cyan); }
+  .badge-1{ top:8%; left:-9%; }
+  .badge-2{ top:36%; right:-11%; }
+  .badge-3{ bottom:16%; left:-7%; }
+
+  /* ---------- MARQUEE STRIP ---------- */
+  .strip{
+    border-top:1px solid var(--line-soft);
+    border-bottom:1px solid var(--line-soft);
+    background:var(--bg-alt);
+    padding:14px 0;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .strip-track{
+    display:inline-flex;
+    gap:56px;
+    animation:marquee 26s linear infinite;
+  }
+  .strip-item{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--text-faint);
+    letter-spacing:0.04em;
+    display:inline-flex; align-items:center; gap:10px;
+  }
+  .strip-item::before{ content:"◆"; color:var(--violet); font-size:9px; }
+  @keyframes marquee{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ position:relative; padding:100px 0; }
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(28px, 3.4vw, 42px);
+    margin-top:16px;
+  }
+  .section-head p{
+    color:var(--text-dim);
+    font-size:16px;
+    margin-top:14px;
+  }
+  .center{ text-align:center; margin-left:auto; margin-right:auto; }
+
+  /* ---------- FEATURES ---------- */
+  .feature-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--line-soft);
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .feature-card{
+    background:var(--surface);
+    padding:34px 26px;
+    position:relative;
+    transition:background .25s ease;
+  }
+  .feature-card:hover{ background:var(--surface-2); }
+  .feature-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--text-faint);
+    margin-bottom:22px;
+  }
+  .feature-icon{
+    width:44px; height:44px;
+    border-radius:11px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:20px;
+    background:rgba(47,215,232,0.08);
+    border:1px solid rgba(47,215,232,0.22);
+  }
+  .feature-icon svg{ width:21px; height:21px; stroke:var(--cyan); }
+  .feature-card:nth-child(2) .feature-icon{ background:rgba(62,123,255,0.09); border-color:rgba(62,123,255,0.25); }
+  .feature-card:nth-child(2) .feature-icon svg{ stroke:var(--blue); }
+  .feature-card:nth-child(3) .feature-icon{ background:rgba(155,107,255,0.09); border-color:rgba(155,107,255,0.25); }
+  .feature-card:nth-child(3) .feature-icon svg{ stroke:var(--violet); }
+  .feature-card:nth-child(4) .feature-icon{ background:rgba(255,95,176,0.09); border-color:rgba(255,95,176,0.25); }
+  .feature-card:nth-child(4) .feature-icon svg{ stroke:var(--magenta); }
+  .feature-card h3{ font-size:17.5px; margin-bottom:10px; }
+  .feature-card p{ font-size:14px; color:var(--text-dim); }
+
+  /* ---------- WHY US STRIP ---------- */
+  .why-panel{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:linear-gradient(180deg, var(--surface), var(--bg-alt));
+    padding:44px 40px;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:32px;
+  }
+  .why-item{ display:flex; flex-direction:column; gap:14px; }
+  .why-item .ring{
+    width:48px; height:48px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .why-item svg{ width:21px; height:21px; stroke:var(--lime); }
+  .why-item h4{ font-size:15.5px; font-weight:600; font-family:'Inter'; }
+  .why-item p{ font-size:13px; color:var(--text-faint); }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .flow{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:0;
+    position:relative;
+  }
+  .flow::before{
+    content:"";
+    position:absolute; top:23px; left:6%; right:6%;
+    height:1px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px);
+    z-index:0;
+  }
+  .flow-step{ position:relative; z-index:1; padding-right:20px; }
+  .flow-index{
+    width:46px; height:46px;
+    border-radius:50%;
+    background:var(--bg);
+    border:1px solid var(--cyan);
+    color:var(--cyan);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:14px;
+    margin-bottom:20px;
+    box-shadow:0 0 0 6px var(--bg);
+  }
+  .flow-step h4{ font-size:16px; margin-bottom:8px; font-family:'Inter'; font-weight:600; }
+  .flow-step p{ font-size:13.5px; color:var(--text-faint); }
+
+  /* ---------- OFFER ---------- */
+  .offer-wrap{
+    position:relative;
+    border-radius:20px;
+    padding:1px;
+    background:var(--grad-brand-2);
+    overflow:hidden;
+  }
+  .offer-inner{
+    background:#0a0f1c;
+    border-radius:19px;
+    padding:54px;
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:48px;
+    align-items:center;
+  }
+  .offer-tag{
+    display:inline-block;
+    background:var(--lime);
+    color:#0a1000;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:7px 14px;
+    border-radius:999px;
+    margin-bottom:20px;
+  }
+  .offer-inner h2{ font-size:clamp(26px, 3vw, 36px); margin-bottom:16px; }
+  .offer-inner > div:first-child p{ color:var(--text-dim); font-size:15px; margin-bottom:28px; }
+  .offer-list{ display:flex; flex-direction:column; gap:16px; }
+  .offer-row{
+    display:flex; align-items:flex-start; gap:14px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:16px 18px;
+    border-radius:12px;
+  }
+  .offer-row .check{
+    width:22px; height:22px; border-radius:6px;
+    background:rgba(199,255,77,0.14);
+    border:1px solid rgba(199,255,77,0.4);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; margin-top:1px;
+  }
+  .offer-row .check svg{ width:12px; height:12px; stroke:var(--lime); }
+  .offer-row div{ font-size:14.5px; color:var(--text-dim); }
+  .offer-row b{ color:var(--text); }
+
+  /* ---------- CONTACT / LOCATION ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:1px;
+    background:var(--line-soft);
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .contact-info{ background:var(--surface); padding:48px; }
+  .contact-info h2{ font-size:30px; margin-bottom:14px; }
+  .contact-info > p{ color:var(--text-dim); font-size:15px; margin-bottom:36px; max-width:420px; }
+  .contact-row{
+    display:flex; gap:16px; align-items:flex-start;
+    padding:18px 0;
+    border-top:1px solid var(--line-soft);
+  }
+  .contact-row:first-of-type{ border-top:none; }
+  .contact-row .ic{
+    width:38px; height:38px; border-radius:10px;
+    background:rgba(47,215,232,0.08); border:1px solid rgba(47,215,232,0.22);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .contact-row .ic svg{ width:17px; height:17px; stroke:var(--cyan); }
+  .contact-row .label{ font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.06em; font-family:'JetBrains Mono', monospace; margin-bottom:4px; }
+  .contact-row .value{ font-size:15px; font-weight:500; }
+  .contact-row a.value:hover{ color:var(--cyan); }
+
+  .contact-visual{
+    background:var(--surface-2);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:48px;
+    text-align:center;
+    gap:22px;
+  }
+  .qr-box{
+    background:#fff;
+    padding:14px;
+    border-radius:14px;
+  }
+  .qr-box img{ width:150px; height:150px; }
+  .contact-visual h4{ font-family:'Inter'; font-size:15px; font-weight:600; }
+  .contact-visual p{ font-size:13px; color:var(--text-faint); max-width:220px; }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    text-align:center;
+    padding:110px 0 130px;
+  }
+  .final-cta h2{
+    font-size:clamp(34px, 5vw, 58px);
+    margin-bottom:20px;
+  }
+  .final-cta p{ color:var(--text-dim); font-size:16px; margin-bottom:38px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line-soft);
+    padding:44px 0 32px;
+  }
+  .footer-grid{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+    margin-bottom:28px;
+  }
+  .socials{ display:flex; gap:12px; }
+  .socials a{
+    width:38px; height:38px; border-radius:10px;
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color .2s, color .2s;
+    color:var(--text-dim);
+  }
+  .socials a:hover{ border-color:var(--cyan); color:var(--cyan); }
+  .socials svg{ width:16px; height:16px; }
+  .footer-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:12.5px; color:var(--text-faint);
+    padding-top:24px; border-top:1px solid var(--line-soft);
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 920px){
+    .nav-links{ display:none; }
+    .menu-toggle{ display:block; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-visual{ order:-1; max-width:420px; margin:0 auto 20px; }
+    .hero-badge{ display:none; }
+    .feature-grid{ grid-template-columns:1fr 1fr; }
+    .why-panel{ grid-template-columns:1fr 1fr; }
+    .flow{ grid-template-columns:1fr 1fr; gap:32px; }
+    .flow::before{ display:none; }
+    .offer-inner{ grid-template-columns:1fr; padding:34px; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .container{ padding:0 20px; }
+    section{ padding:70px 0; }
+  }
+  @media (max-width: 560px){
+    .feature-grid{ grid-template-columns:1fr; }
+    .why-panel{ grid-template-columns:1fr; padding:32px 24px; }
+    .flow{ grid-template-columns:1fr; }
+    .hero-actions{ flex-direction:column; align-items:stretch; }
+    .hero-actions .btn{ width:100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+  }
+
+  :focus-visible{
+    outline:2px solid var(--cyan);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<header>
+  <nav>
+    <div class="logo">
+      <div class="logo-mark">FN</div>
+      FITNOVA <span class="ai">AI</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#offer">Offer</a></li>
+      <li><a href="#contact">Visit Us</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+911234567890" class="btn btn-ghost">Call Us</a>
+      <a href="#offer" class="btn btn-primary">Free 7-Day Trial</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">India's AI-Powered Smart Gym</div>
+        <h1>Smarter <span class="grad-text">Fitness</span><br>for a Stronger You</h1>
+        <p class="hero-sub">FitNova AI reads your body, your progress and your goals in real time — then builds the workout and nutrition plan to match. <b>Train smarter. Transform faster.</b></p>
+        <div class="hero-actions">
+          <a href="#offer" class="btn btn-primary btn-lg">Join FitNova AI Today</a>
+          <a href="#features" class="btn btn-ghost btn-lg">See How It Works</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Free 7-day AI trial</div>
+          <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>No lock-in commitment</div>
+          <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Free body composition scan</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-ring"></div>
+        <div class="hero-photo-wrap">
+          <img src="assets/hero-poster.jpeg" alt="FitNova AI member training with dumbbells at the smart gym">
+        </div>
+        <div class="hero-badge badge-1">
+          <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2a2.5 2.5 0 0 1 2.5 2.5v15a2.5 2.5 0 0 1-2.5 2.5A2.5 2.5 0 0 1 7 19.5v-15A2.5 2.5 0 0 1 9.5 2z"></path></svg></div>
+          AI-Powered Workouts
+        </div>
+        <div class="hero-badge badge-2">
+          <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></div>
+          Real-time Progress
+        </div>
+        <div class="hero-badge badge-3">
+          <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+          24/7 AI Coach
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="strip-track">
+      <span class="strip-item">Personalized Training</span>
+      <span class="strip-item">Health Analytics</span>
+      <span class="strip-item">Expert Guidance</span>
+      <span class="strip-item">Better Results Faster</span>
+      <span class="strip-item">Personalized Training</span>
+      <span class="strip-item">Health Analytics</span>
+      <span class="strip-item">Expert Guidance</span>
+      <span class="strip-item">Better Results Faster</span>
+      <span class="strip-item">Personalized Training</span>
+      <span class="strip-item">Health Analytics</span>
+      <span class="strip-item">Expert Guidance</span>
+      <span class="strip-item">Better Results Faster</span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">What Powers Your Training</div>
+        <h2>Four systems, one coach that never clocks out</h2>
+        <p>Every FitNova AI membership runs on the same engine — it just gets to know you better with every session.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-num">01</div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2a2.5 2.5 0 0 1 2.5 2.5v15a2.5 2.5 0 0 1-2.5 2.5A2.5 2.5 0 0 1 7 19.5v-15A2.5 2.5 0 0 1 9.5 2z"></path><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 2.5 2.5a2.5 2.5 0 0 0 2.5-2.5v-15A2.5 2.5 0 0 0 14.5 2z"></path></svg></div>
+          <h3>AI-Powered Workouts</h3>
+          <p>Plans that adjust set by set based on how you actually perform, not a generic template.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">02</div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg></div>
+          <h3>Smart Nutrition Plans</h3>
+          <p>Meal guidance built around your goals, your training load and your food preferences.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">03</div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></div>
+          <h3>Real-time Progress Tracking</h3>
+          <p>Strength, body composition and consistency, all visible on one live dashboard.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">04</div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+          <h3>24/7 AI Fitness Coach</h3>
+          <p>Ask a form question at 6am or plan tomorrow's session at midnight — it answers either way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="container">
+      <div class="section-head center">
+        <div class="eyebrow" style="justify-content:center">Why FitNova AI</div>
+        <h2>Built around you, not a class schedule</h2>
+      </div>
+
+      <div class="why-panel">
+        <div class="why-item">
+          <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"></circle><path d="M5.5 21a6.5 6.5 0 0 1 13 0"></path></svg></div>
+          <h4>Personalized Training</h4>
+          <p>Programs shaped to your body, schedule and goals from day one.</p>
+        </div>
+        <div class="why-item">
+          <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></div>
+          <h4>Health Analytics</h4>
+          <p>Body composition, recovery and performance, tracked without the guesswork.</p>
+        </div>
+        <div class="why-item">
+          <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"></path></svg></div>
+          <h4>Expert Guidance</h4>
+          <p>Certified trainers review and fine-tune what the AI recommends.</p>
+        </div>
+        <div class="why-item">
+          <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M15.5 13.5L18 22l-6-3-6 3 2.5-8.5"></path></svg></div>
+          <h4>Better Results, Faster</h4>
+          <p>Less trial and error means progress you can actually measure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Getting Started</div>
+        <h2>From walk-in to workout plan in one visit</h2>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-index">01</div>
+          <h4>Book your free trial</h4>
+          <p>Reserve your 7-day AI fitness trial online or by phone.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-index">02</div>
+          <h4>Get scanned</h4>
+          <p>A free body composition analysis sets your real starting point.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-index">03</div>
+          <h4>Meet your AI plan</h4>
+          <p>Your training and nutrition plan is generated and reviewed by a trainer.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-index">04</div>
+          <h4>Train and track</h4>
+          <p>Every session updates your dashboard, so the plan keeps adjusting to you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section id="offer">
+    <div class="container">
+      <div class="offer-wrap">
+        <div class="offer-inner">
+          <div>
+            <span class="offer-tag">Grand Opening</span>
+            <h2>Start now, <span class="grad-text">save more</span></h2>
+            <p>FitNova AI is newly open in Examba — here's what's on the table this launch season.</p>
+            <a href="#contact" class="btn btn-primary btn-lg">Claim This Offer</a>
+          </div>
+          <div class="offer-list">
+            <div class="offer-row">
+              <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+              <div><b>Free 7-day AI fitness trial</b> — experience the full program before you commit.</div>
+            </div>
+            <div class="offer-row">
+              <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+              <div><b>20% off</b> on annual membership, for a limited time.</div>
+            </div>
+            <div class="offer-row">
+              <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+              <div><b>Free body composition analysis</b> included with every trial.</div>
+            </div>
+            <div class="offer-row">
+              <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+              <div><b>Refer a friend</b> and get 1 month free on your membership.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="eyebrow">Visit Us</div>
+          <h2 style="margin-top:14px;">Come see the gym for yourself</h2>
+          <p>Walk in, call ahead, or scan the code to lock in your free trial slot.</p>
+
+          <div class="contact-row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+            <div>
+              <div class="label">Address</div>
+              <div class="value">FitNova AI Smart Gym, Examba, near Jolle School</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+            <div>
+              <div class="label">Call Us</div>
+              <a class="value" href="tel:+911234567890">+91 12345 67890</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
+            <div>
+              <div class="label">Website</div>
+              <a class="value" href="https://www.fitnovaai.com" target="_blank" rel="noopener">www.fitnovaai.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-visual">
+          <div class="qr-box">
+            <svg width="150" height="150" viewBox="0 0 100 100" style="display:block;">
+              <rect width="100" height="100" fill="#fff"/>
+              <g fill="#0a0f1c">
+                <rect x="6" y="6" width="22" height="22"/>
+                <rect x="72" y="6" width="22" height="22"/>
+                <rect x="6" y="72" width="22" height="22"/>
+                <rect x="12" y="12" width="10" height="10" fill="#fff"/>
+                <rect x="78" y="12" width="10" height="10" fill="#fff"/>
+                <rect x="12" y="78" width="10" height="10" fill="#fff"/>
+                <rect x="34" y="6" width="6" height="6"/><rect x="46" y="6" width="6" height="6"/><rect x="58" y="6" width="6" height="6"/>
+                <rect x="34" y="18" width="6" height="6"/><rect x="52" y="18" width="6" height="6"/>
+                <rect x="40" y="30" width="6" height="6"/><rect x="58" y="30" width="6" height="6"/><rect x="70" y="30" width="6" height="6"/>
+                <rect x="34" y="42" width="6" height="6"/><rect x="46" y="42" width="6" height="6"/><rect x="64" y="42" width="6" height="6"/><rect x="82" y="42" width="6" height="6"/>
+                <rect x="40" y="54" width="6" height="6"/><rect x="52" y="54" width="6" height="6"/><rect x="76" y="54" width="6" height="6"/>
+                <rect x="34" y="64" width="6" height="6"/><rect x="58" y="64" width="6" height="6"/><rect x="70" y="64" width="6" height="6"/><rect x="88" y="64" width="6" height="6"/>
+                <rect x="46" y="76" width="6" height="6"/><rect x="58" y="76" width="6" height="6"/><rect x="82" y="76" width="6" height="6"/>
+                <rect x="34" y="88" width="6" height="6"/><rect x="52" y="88" width="6" height="6"/><rect x="70" y="88" width="6" height="6"/><rect x="88" y="88" width="6" height="6"/>
+              </g>
+            </svg>
+          </div>
+          <h4>Scan to book your free trial</h4>
+          <p>Point your camera at the code to reserve your 7-day AI fitness trial in under a minute.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="eyebrow" style="justify-content:center; margin-bottom:18px;">Smarter Technology. Stronger You.</div>
+      <h2>Train smarter.<br><span class="grad-text">Transform faster.</span></h2>
+      <p>Your free 7-day AI fitness trial is one call away.</p>
+      <a href="tel:+911234567890" class="btn btn-primary btn-lg">Join FitNova AI Today</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="logo">
+        <div class="logo-mark">FN</div>
+        FITNOVA <span class="ai">AI</span>
+      </div>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 FitNova AI Smart Gym. All rights reserved.</span>
+      <span>Examba, near Jolle School · +91 12345 67890 · fitnovaai.com</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
